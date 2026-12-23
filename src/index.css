@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Golden Ratio Color System — Base Color: HSV(46°, 74%, 83%) = #D4AF37 */
+  --main: #D4AF37;
+  --main-alpha: rgba(212, 175, 55, 0.72);
+  --main-deep: #836C22;
+  --accent: #46B1B8;
+  --accent-alpha: rgba(70, 177, 184, 0.65);
+  --light: #D4C698;
+  --light-readable: #E6DCBD;
+  --muted: #ADA488;
+  --dark: #302B1A;
+  --surface: #14120C;
+  --bg: #0B0A07;
+  --text: #F8F6F0;
+
+  /* Semantic & Magic UI / shadcn variable bridges */
+  --color-background: #14120C;
+  --color-border: rgba(212, 198, 152, 0.16);
+  --ring: #D4AF37;
+}
+
+@theme inline {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif-accent: "Boska", Georgia, "Times New Roman", serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-background: #14120C;
+  --color-border: rgba(212, 198, 152, 0.16);
+  --animate-shimmer-slide: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed, 3s) * 2) infinite linear;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  font-family: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 198, 152, 0.25) #0B0A07;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.618;
+  overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .font-serif-accent {
+    font-family: "Boska", Georgia, serif;
+    font-style: italic;
+  }
+
+  .font-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: slashed-zero tabular-nums;
+    font-feature-settings: "zero" 1, "tnum" 1;
+  }
+
+  .glass-obsidian {
+    background: rgba(20, 18, 12, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .hairline-gold {
+    border-color: rgba(212, 198, 152, 0.16);
+  }
+
+  .hero-radial-scrim {
+    background: radial-gradient(
+      ellipse 64% 52% at 50% 42%,
+      rgba(11, 10, 7, 0.74) 0%,
+      rgba(11, 10, 7, 0.62) 32%,
+      rgba(11, 10, 7, 0.34) 68%,
+      rgba(11, 10, 7, 0) 100%
+    );
+  }
+
+  .hanging-quote {
+    hanging-punctuation: first allow-end;
+    text-indent: -0.44em;
+  }
+
+  .gold-aura {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(212, 175, 55, 0.12) 0%,
+      rgba(212, 175, 55, 0.06) 28%,
+      rgba(70, 177, 184, 0.04) 58%,
+      rgba(11, 10, 7, 0) 75%
+    );
+  }
+}
+
+/* Thin Golden Ratio Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0A07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 198, 152, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
