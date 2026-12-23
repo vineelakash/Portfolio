@@ -8,7 +8,7 @@ interface MorphParticle {
   sy: number
   ax: number
   ay: number
-  // Stage B ("Welcome")
+  // Stage B ("WELCOME")
   bx: number
   by: number
   // Live physics state
@@ -124,7 +124,7 @@ function samplePhrasePoints(
  * Dual-stage micro-particle canvas gate:
  * 1. < 2s preload: tiny golden particles erupt from the 3D rhombus/orbits into "I'M VINEEL".
  * 2. Audio entry click triggers the looping soundtrack + cosmic diagonal nebula ribbon morph
- *    ("I'M VINEEL" -> swirling 3D dust ribbon -> horizontal condense -> "Welcome")
+ *    ("I'M VINEEL" -> swirling 3D dust ribbon -> horizontal condense -> "WELCOME")
  *    followed by a smooth opacity crossfade directly into the Hero section.
  */
 export function PreloaderGate({ onAudioChoice, onComplete }: PreloaderGateProps) {
@@ -240,7 +240,7 @@ export function PreloaderGate({ onAudioChoice, onComplete }: PreloaderGateProps)
       )
 
       const pointsB = samplePhrasePoints(
-        ["Welcome"],
+        ["WELCOME"],
         cssW,
         cssH,
         0.45,
@@ -360,7 +360,7 @@ export function PreloaderGate({ onAudioChoice, onComplete }: PreloaderGateProps)
 
       // 0.00..0.38 -> sweeping 3D diagonal cosmic nebula cloud (matching recording swirl)
       // 0.34..0.48 -> compressing into luminous horizontal dust band
-      // 0.48..1.00 -> locking crisply onto Target B ("Welcome") by 2.25s, holding crisp until 3.0s
+      // 0.48..1.00 -> locking crisply onto Target B ("WELCOME") by 2.25s, holding crisp until 3.0s
       const inNebulaPhase = curStage === "morphing" && morphP < 0.48
       const inBandCondense = curStage === "morphing" && morphP >= 0.34 && morphP < 0.48
       const settleBPhase = curStage === "morphing" && morphP >= 0.48
@@ -448,7 +448,7 @@ export function PreloaderGate({ onAudioChoice, onComplete }: PreloaderGateProps)
           depthBoost = 0.68 + depthZ * 0.9
           alphaMult = 0.38 + depthZ * 0.62
         } else if (settleBPhase) {
-          // Stage 2d: Rapid crisp crystallization onto "Welcome"
+          // Stage 2d: Rapid crisp crystallization onto "WELCOME"
           const lockT = Math.min(1, (morphP - 0.48) / 0.24)
           const wobble = lockT < 0.9 ? (1 - lockT) * 2.5 : 0
           targetX = d.bx + Math.sin(t + d.twinklePhase) * (0.14 + wobble)
@@ -578,7 +578,7 @@ export function PreloaderGate({ onAudioChoice, onComplete }: PreloaderGateProps)
         className="absolute inset-0 h-full w-full cursor-crosshair"
       />
 
-      <h1 className="sr-only">I&apos;M VINEEL — Welcome</h1>
+      <h1 className="sr-only">I&apos;M VINEEL — WELCOME</h1>
 
       {/* Entry Buttons (hidden gracefully once cosmic morph starts) */}
       {stage !== "morphing" ? (
